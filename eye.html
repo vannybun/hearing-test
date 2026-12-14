@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>តេស្តភ្នែក · តេស្តភ្នែក ត្រចៀក</title>
+<style>
+:root{--bg:#ecf6f5;--card:#fff;--ink:#12303a;--mut:#5f7a80;--line:#dbe8e7;--pri:#0f766e;--pri2:#0b5d57;--ok:#16a34a;--w1:#ca8a04;--w2:#ea580c;--w3:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 480px at 50% -120px,#c9ece8 0,var(--bg) 70%);color:var(--ink);font-family:"Khmer OS Battambang","Noto Sans Khmer","Leelawadee UI","Khmer UI",system-ui,sans-serif;font-size:18px;line-height:1.75;min-height:100vh;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-right)) 50px max(14px,env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:12px;margin:6px 4px 12px}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#0f766e,#2563eb);display:grid;place-items:center;font-size:26px;box-shadow:0 6px 16px rgba(15,118,110,.35)}
+.brand h1{margin:0;font-size:24px;line-height:1.3}.brand p{margin:0;color:var(--mut);font-size:14px;line-height:1.3}
+.demo{margin-left:auto;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:20px;padding:2px 12px;font-size:13px;font-weight:bold;white-space:nowrap}
+.card{background:var(--card);border-radius:22px;padding:26px;box-shadow:0 10px 30px rgba(18,48,58,.08);margin-bottom:16px;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{margin:0 0 6px;font-size:24px;line-height:1.4}h3{margin:0 0 10px;font-size:20px}
+.sub{color:var(--mut);margin:0 0 14px}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 22px;background:var(--pri);color:#fff;font-weight:bold;min-height:46px;touch-action:manipulation;transition:.15s;box-shadow:0 4px 12px rgba(15,118,110,.25)}
+button:hover{background:var(--pri2)}button:active{transform:scale(.97)}
+button.sec{background:#e3f1ef;color:var(--pri2);box-shadow:none}button.sec:hover{background:#d2e8e5}
+button.cta{width:100%;font-size:20px;padding:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+input[type=text]{font:inherit;width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 14px;min-height:46px}
+input[type=text]:focus{outline:0;border-color:var(--pri)}
+.opts{display:grid;gap:10px;margin:10px 0 18px}
+.opts label{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--pri);background:#f0faf9}
+.opts input{margin-top:8px;width:20px;height:20px;accent-color:var(--pri)}
+.opts span{font-size:14px;color:var(--mut);display:block;line-height:1.5}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.65;margin-top:14px}
+.prog{height:10px;background:#d7e9e7;border-radius:8px;overflow:hidden;margin:0 2px 6px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0f766e,#2563eb);transition:width .3s}
+.pinfo{font-size:14px;color:var(--mut);margin:0 4px 12px;display:flex;justify-content:space-between}
+.ear{display:inline-block;padding:2px 14px;border-radius:20px;color:#fff;font-weight:bold;font-size:16px}
+.ear.R{background:#e11d48}.ear.L{background:#2563eb}.ear.B{background:#0f766e}
+/* calibration */
+.cardbox{margin:14px auto;height:auto;aspect-ratio:85.6/53.98;background:linear-gradient(135deg,#dbeafe,#e9d5ff);border:3px solid #6366f1;border-radius:12px;display:grid;place-items:center;color:#4338ca;font-weight:bold;max-width:100%}
+input[type=range]{width:100%;height:36px;accent-color:var(--pri)}
+.dist{display:flex;gap:8px;margin:8px 0 16px}.dist label{flex:1}.dist input{display:none}
+.dist span{display:block;text-align:center;border:2px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;font-weight:bold}
+.dist input:checked+span{border-color:var(--pri);background:#f0faf9;color:var(--pri2)}
+/* acuity */
+.estage{background:#fff;border:2px dashed var(--line);border-radius:18px;min-height:240px;display:grid;place-items:center;margin:8px 0 16px;overflow:hidden}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:0 auto 12px}
+.pad button{font-size:30px;padding:10px}.pad .none{grid-column:1/-1;font-size:17px}
+.pad .sp{visibility:hidden}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:440px;margin:12px auto 8px}
+.keys button{font-size:24px;padding:8px}
+.center{text-align:center}
+canvas.plate{width:min(100%,360px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.12);background:#fff}
+.amsler{width:min(100%,420px);height:auto;border:2px solid #111;background:#fff;display:block;margin:6px auto 14px}
+/* results */
+.verdict{border-radius:22px;padding:22px;color:#fff;margin-bottom:16px;display:flex;gap:16px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.15)}
+.verdict .ic{font-size:50px;line-height:1}.verdict h2{color:#fff;margin:0;font-size:25px}.verdict p{margin:2px 0 0;font-size:16px;line-height:1.6;opacity:.95}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.rc{background:#fff;border-radius:20px;padding:18px;box-shadow:0 8px 22px rgba(18,48,58,.08);border-top:6px solid var(--pri)}
+.rc.R{border-color:#e11d48}.rc.L{border-color:#2563eb}
+.rc .t{font-weight:bold}.rc .n{font-size:42px;font-weight:bold;line-height:1.25}.rc .n small{font-size:15px;color:var(--mut);font-weight:normal}
+.badge{display:inline-block;padding:2px 14px;border-radius:20px;color:#fff;font-weight:bold;font-size:15px}
+.adv{list-style:none;margin:0;padding:0}.adv li{padding:11px 14px;margin:8px 0;border-radius:12px;background:#f0faf9;border-left:5px solid var(--pri)}
+.adv li.w{background:#fff7ed;border-color:var(--w2)}.adv li.r{background:#fef2f2;border-color:var(--w3)}
+.foot{font-size:14px;color:var(--mut);text-align:center;margin-top:10px}
+.mini{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.mini i{font-style:normal;font-size:13px;padding:1px 9px;border-radius:10px;background:#e8f0ef}
+.mini i.ok{background:#dcfce7;color:#166534}.mini i.no{background:#fee2e2;color:#991b1b}
+.tbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:14px;padding:8px 8px 8px 14px;margin:0 2px 10px;box-shadow:0 2px 8px rgba(18,48,58,.06);flex-wrap:wrap}
+.tbar button{padding:6px 14px;font-size:14px;min-height:38px;box-shadow:none}
+select{font:inherit;width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink);min-height:46px}
+.who{display:flex;align-items:center;gap:10px;background:#f0faf9;border-radius:14px;padding:8px 12px;margin:0 0 12px}.who b{white-space:nowrap}
+@media(min-width:900px){.wrap{max-width:980px}.card{padding:32px}.opts{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:560px){body{font-size:17px}.card{padding:18px;border-radius:18px}h2{font-size:21px}.brand h1{font-size:20px}.grid{grid-template-columns:1fr}.verdict{flex-direction:column;text-align:center}.demo{font-size:11px;padding:1px 8px}.row>*{min-width:46%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}.brand .demo,.noprint,.prog,.pinfo{display:none}.card,.rc,.verdict{box-shadow:none;animation:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="logo">👁️</div><div><h1>តេស្តភ្នែក</h1><p>ត្រួតពិនិត្យការមើលឃើញបឋម</p></div><span class="demo">BETA</span></div>
+  <div class="tbar noprint" id="tbar"><span>👩‍🏫 គ្រូ៖ <b id="tname"></b></span><div style="display:flex;gap:6px"><button class="sec" id="b-home">🏠 ទំព័រដើម</button><button class="sec" id="b-roster">👥 បញ្ជីសិស្ស</button></div></div>
+  <div id="pgw" class="noprint hidden"><div class="prog"><i id="pg"></i></div><div class="pinfo"><span id="pg-t"></span><button class="sec" id="b-quit" style="min-height:34px;padding:2px 14px;font-size:14px">បញ្ឈប់</button></div></div>
+
+  <!-- intro -->
+  <section id="s-intro" class="card">
+    <h2>សូមស្វាគមន៍ 👋</h2>
+    <p class="sub">ជ្រើសរើសសិស្ស និងតេស្តដែលចង់ធ្វើ</p>
+    <div class="who"><b>👤 សិស្ស៖</b><select id="in-stu"></select></div>
+    <input type="text" id="in-name" placeholder="ឈ្មោះអ្នកតេស្ត (មិនបង្ខំ)" autocomplete="off" style="margin-bottom:12px">
+    <div class="opts">
+      <label><input type="checkbox" id="o-acu" checked><div><b>🔠 កម្រិតមើលឃើញ (Visual acuity)</b><span>អក្សរ E បែរទិសផ្សេងៗ · ភ្នែកម្ខាងម្តងៗ · ~៣ នាទី</span></div></label>
+      <label><input type="checkbox" id="o-col" checked><div><b>🎨 ការមើលពណ៌ (Color vision)</b><span>រកលេខក្នុងចំណុចពណ៌ · ~១ នាទី</span></div></label>
+      <label><input type="checkbox" id="o-ams" checked><div><b>🔲 ក្រឡាចត្រង្គ Amsler</b><span>ពិនិត្យចំណុចកណ្តាលនៃការមើល · ~១ នាទី</span></div></label>
+    </div>
+    <button class="cta" id="b-start">ចាប់ផ្តើម →</button>
+    <div class="note">⚠️ ជាកម្មវិធីសាកល្បងសម្រាប់ <b>ត្រួតពិនិត្យបឋម</b> ប៉ុណ្ណោះ មិនជំនួសការពិនិត្យរបស់គ្រូពេទ្យភ្នែកទេ។ ពណ៌ និងទំហំអេក្រង់ប្រែប្រួលតាមឧបករណ៍។</div>
+  </section>
+
+  <!-- calib -->
+  <section id="s-calib" class="card hidden">
+    <h2>កែទំហំអេក្រង់ 📏</h2>
+    <p class="sub">ដើម្បីឱ្យទំហំអក្សរត្រឹមត្រូវ សូមយកកាតធនាគារ ឬអត្តសញ្ញាណប័ណ្ណ (ទទឹង ៨៥.៦ មម) មកដាក់លើអេក្រង់ ហើយអូស slider ឱ្យប្រអប់ខាងក្រោមធំស្មើកាត។</p>
+    <div class="cardbox" id="cb" style="width:320px">កាតធនាគារ · 85.6 mm</div>
+    <input type="range" id="cal" min="150" max="700" value="320">
+    <p style="margin:14px 0 4px;font-weight:bold">ចម្ងាយពីភ្នែកទៅអេក្រង់</p>
+    <div class="dist">
+      <label><input type="radio" name="dist" value="1"><span>១ ម៉ែត្រ</span></label>
+      <label><input type="radio" name="dist" value="2" checked><span>២ ម៉ែត្រ</span></label>
+      <label><input type="radio" name="dist" value="3"><span>៣ ម៉ែត្រ</span></label>
+    </div>
+    <div class="note" style="margin:0 0 14px">💡 ត្រូវមានអ្នកជួយចុចចម្លើយ៖ អ្នកតេស្តឈរឆ្ងាយ ហើយ <b>និយាយទិសដៅ</b> (លើ/ក្រោម/ឆ្វេង/ស្តាំ) ឱ្យអ្នកជួយចុច។ បើអេក្រង់ល្អិតពេក សូមដាក់ឱ្យឆ្ងាយជាង (៣ ម៉ែត្រ)។ ពាក់វ៉ែនតា បើធម្មតាពាក់។</div>
+    <div class="row"><button class="sec" id="b-cback">← ត្រឡប់</button><button id="b-cgo">បន្ត →</button></div>
+  </section>
+
+  <!-- cover -->
+  <section id="s-cover" class="card hidden center">
+    <div style="font-size:64px;line-height:1.2" id="cv-ic">🙈</div>
+    <h2 id="cv-h"></h2><p class="sub" id="cv-p"></p>
+    <button class="cta" id="b-cvgo">ខ្ញុំរួចរាល់ →</button>
+  </section>
+
+  <!-- acuity -->
+  <section id="s-acu" class="card hidden">
+    <div class="center"><span class="ear" id="a-ear">ស្តាំ</span> <span style="color:var(--mut);font-size:15px" id="a-info"></span></div>
+    <div class="estage" id="a-stage"></div>
+    <p class="sub center" style="margin:0 0 10px">អ្នកតេស្តប្រាប់ទិសដៅដែល «ដៃ» នៃអក្សរ E បើក · អ្នកជួយចុចតាម</p>
+    <div class="pad">
+      <span class="sp"></span><button data-d="up" aria-label="លើ">⬆️</button><span class="sp"></span>
+      <button data-d="left" aria-label="ឆ្វេង">⬅️</button><button data-d="down" aria-label="ក្រោម">⬇️</button><button data-d="right" aria-label="ស្តាំ">➡️</button>
+      <button class="sec none" data-d="none">❔ មើលមិនឃើញ / មិនច្បាស់</button>
+    </div>
+  </section>
+
+  <!-- color -->
+  <section id="s-col" class="card hidden center">
+    <h3>តើអ្នកឃើញលេខអ្វី? <span class="ear B" id="c-n"></span></h3>
+    <p class="sub">មើលដោយភ្នែកទាំងពីរ · ចម្ងាយប្រហែលដៃលាតត្រង់ · ក្នុងពន្លឺល្អ</p>
+    <canvas id="plate" class="plate" width="320" height="320"></canvas>
+    <div class="keys" id="c-keys"></div>
+    <button class="sec" id="c-none" style="max-width:440px;width:100%">❔ មើលមិនឃើញលេខ</button>
+  </section>
+
+  <!-- amsler -->
+  <section id="s-ams" class="card hidden center">
+    <div><span class="ear" id="m-ear">ស្តាំ</span></div>
+    <h3 style="margin-top:8px">សម្លឹងមើល <b>ចំណុចខ្មៅកណ្តាល</b> ជានិច្ច</h3>
+    <p class="sub">ចម្ងាយប្រហែល ៣០–៤០ សម (ពាក់វ៉ែនតាអានសៀវភៅ បើមាន) · កុំរំកិលភ្នែក</p>
+    <svg id="m-svg" class="amsler" viewBox="0 0 400 400"></svg>
+    <div class="row" style="max-width:520px;margin:0 auto">
+      <button data-m="ok">✅ បន្ទាត់ត្រង់ ស្មើគ្នាទាំងអស់</button>
+      <button class="sec" data-m="warn" style="background:#ffedd5;color:#9a3412">⚠️ មានបន្ទាត់រលក ខ្វះ ឬព្រិល</button>
+    </div>
+  </section>
+
+  <!-- result -->
+  <section id="s-res" class="hidden">
+    <div id="r-who" class="center" style="font-size:20px;font-weight:bold;margin-bottom:10px"></div>
+    <div id="r-ver"></div>
+    <div class="grid" id="r-acu"></div>
+    <div class="grid" id="r-oth"></div>
+    <div class="card"><h3>💡 អ្វីដែលគួរធ្វើបន្ទាប់</h3><ul class="adv" id="r-adv"></ul>
+      <div class="note">ជាលទ្ធផលប៉ាន់ស្មានបឋម (កំណែបឋម) មិនមែនជាការធ្វើរោគវិនិច្ឆ័យទេ។ ទំហំ និងពណ៌អាស្រ័យលើអេក្រង់ ការកែតម្រូវ និងពន្លឺបន្ទប់។</div></div>
+    <div class="row noprint"><button id="b-next" class="hidden" style="background:#16a34a">សិស្សបន្ទាប់ →</button><button id="b-print">🖨️ បោះពុម្ព</button><button class="sec" id="b-again">🔄 តេស្តម្តងទៀត</button></div>
+    <p class="foot" id="r-date"></p>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var kd=function(n){return String(n).replace(/\d/g,function(d){return '០១២៣៤៥៦៧៨៩'[d]})};
+var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var SCREENS=['s-intro','s-calib','s-cover','s-acu','s-col','s-ams','s-res'];
+function show(id){SCREENS.forEach(function(s){$(s).classList.toggle('hidden',s!==id)});window.scrollTo(0,0)}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var EAR={R:'ស្តាំ',L:'ឆ្វេង'};
+var TK='hearing_teachers_v1',me=null,DB={students:[]};
+function dbKey(){return 'hearing_students_v2_'+me.id}
+(function(){
+  var sid=null,T=[];try{sid=sessionStorage.getItem('hearing_session')}catch(e){}
+  try{T=JSON.parse(localStorage.getItem(TK)).teachers||[]}catch(e){}
+  me=T.filter(function(t){return t.id===sid})[0]||null;
+  if(!me){location.replace('index.html');return}
+  try{var d=JSON.parse(localStorage.getItem(dbKey()));if(d&&d.students)DB=d}catch(e){}
+  $('tname').textContent=me.name;
+})();
+function lastEye(s){return s&&s.eye&&s.eye.length?s.eye[s.eye.length-1]:null}
+function fillSelect(sel){
+  var h='<option value="">— មិនបញ្ជាក់ឈ្មោះ (តេស្តទូទៅ) —</option>';
+  DB.students.forEach(function(s){h+='<option value="'+esc(s.id)+'"'+(s.id===sel?' selected':'')+'>'+esc(s.name)+(lastEye(s)?' ✔':'')+'</option>'});
+  $('in-stu').innerHTML=h;$('in-name').classList.toggle('hidden',!!sel);
+}
+function nextStu(){
+  var i=DB.students.findIndex(function(s){return s.id===R.stu});
+  for(var k=i+1;k<DB.students.length;k++)if(!lastEye(DB.students[k]))return DB.students[k];
+  return null;
+}
+function saveEye(sum){
+  if(!R.stu||!me)return;
+  try{
+    var d=JSON.parse(localStorage.getItem(dbKey()))||{students:[]};
+    var st=d.students.filter(function(x){return x.id===R.stu})[0];
+    if(st){(st.eye=st.eye||[]).push(sum);localStorage.setItem(dbKey(),JSON.stringify(d));DB=d}
+  }catch(e){}
+}
+var ppm=3.78,dist=2,queue=[],qi=0,R={},DEBUG=location.hash==='#debug',cur={};
+
+/* ---------- calibration ---------- */
+var cal=$('cal');
+function setCal(){var w=+cal.value;$('cb').style.width=w+'px';ppm=w/85.6}
+cal.oninput=setCal;setCal();
+try{var sv=localStorage.getItem('eye_cal');if(sv){cal.value=sv;setCal()}}catch(e){}
+
+/* ---------- flow ---------- */
+$('b-start').onclick=function(){
+  var a=$('o-acu').checked,c=$('o-col').checked,m=$('o-ams').checked;
+  if(!a&&!c&&!m){$('o-acu').checked=true;a=true}
+  queue=[];
+  if(a)queue.push({t:'cover',e:'R',k:'acu'},{t:'acu',e:'R'},{t:'cover',e:'L',k:'acu'},{t:'acu',e:'L'});
+  if(c)queue.push({t:'col'});
+  if(m)queue.push({t:'cover',e:'R',k:'ams'},{t:'ams',e:'R'},{t:'cover',e:'L',k:'ams'},{t:'ams',e:'L'});
+  var sid=$('in-stu').value,st=DB.students.filter(function(x){return x.id===sid})[0];
+  qi=0;R={stu:st?st.id:null,name:st?st.name:$('in-name').value.trim(),acu:{},ams:{},col:null,did:{a:a,c:c,m:m}};
+  if(a)show('s-calib');else go();
+};
+$('b-cback').onclick=function(){show('s-intro')};
+$('b-cgo').onclick=function(){
+  dist=+document.querySelector('input[name=dist]:checked').value;
+  try{localStorage.setItem('eye_cal',cal.value)}catch(e){}
+  go();
+};
+$('b-quit').onclick=function(){$('pgw').classList.add('hidden');show('s-intro')};
+$('b-again').onclick=function(){fillSelect(R.stu||'');show('s-intro')};
+$('b-home').onclick=function(){location.href='index.html'};
+$('b-roster').onclick=function(){location.href='ear.html#roster'};
+$('in-stu').onchange=function(){$('in-name').classList.toggle('hidden',!!this.value)};
+var qs=(location.search.match(/[?&]s=([^&]+)/)||[])[1];fillSelect(qs?decodeURIComponent(qs):'');
+$('b-print').onclick=function(){try{window.print()}catch(e){}};
+
+function go(){
+  if(qi>=queue.length){$('pgw').classList.add('hidden');return result()}
+  var s=queue[qi];
+  $('pgw').classList.remove('hidden');
+  $('pg').style.width=(qi/queue.length*100)+'%';
+  $('pg-t').textContent='ជំហាន '+kd(qi+1)+' / '+kd(queue.length);
+  qi++;
+  if(s.t==='cover')cover(s);else if(s.t==='acu')acuStart(s.e);else if(s.t==='col')colStart();else amsStart(s.e);
+}
+function cover(s){
+  var other=s.e==='R'?'ឆ្វេង':'ស្តាំ';
+  $('cv-ic').textContent=s.e==='R'?'🙈':'🙉';
+  $('cv-h').textContent='បិទភ្នែក'+other+' · តេស្តភ្នែក'+EAR[s.e];
+  $('cv-p').textContent='ប្រើបាតដៃបិទភ្នែក'+other+'ឱ្យជិត (កុំសង្កត់ភ្នែក)។ រក្សាភ្នែក'+EAR[s.e]+'ឱ្យបើកធម្មតា។'+(s.k==='acu'?' ឈរឆ្ងាយ '+kd(dist)+' ម៉ែត្រពីអេក្រង់។':'');
+  show('s-cover');
+}
+$('b-cvgo').onclick=go;
+
+/* ---------- visual acuity (Tumbling E) ---------- */
+var LINES=[60,36,24,18,12,9,6];
+var DIRS=['right','down','left','up'],ROT={right:0,down:90,left:180,up:270};
+function eSvg(px,dir){
+  return '<svg width="'+px+'" height="'+px+'" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><g transform="rotate('+ROT[dir]+' 2.5 2.5)" fill="#000"><rect x="0" y="0" width="1" height="5"/><rect x="0" y="0" width="5" height="1"/><rect x="0" y="2" width="5" height="1"/><rect x="0" y="4" width="5" height="1"/></g></svg>';
+}
+function acuStart(e){
+  cur={e:e,lvl:0,c:0,w:0,last:-1,dir:null};
+  $('a-ear').textContent='ភ្នែក'+EAR[e];$('a-ear').className='ear '+e;
+  show('s-acu');trial();
+}
+function trial(){
+  var d;do{d=rnd(DIRS)}while(d===cur.dir);cur.dir=d;
+  var x=LINES[cur.lvl],mm=1.4544*(x/6)*dist,px=Math.max(3,Math.round(mm*ppm));
+  $('a-stage').innerHTML=eSvg(px,d);
+  $('a-stage').setAttribute('data-dir',DEBUG?d:'');
+  $('a-info').textContent='· កម្រិត 6/'+x;
+}
+function acuAnswer(a){
+  if(!$('s-acu')||$('s-acu').classList.contains('hidden'))return;
+  if(a===cur.dir)cur.c++;else cur.w++;
+  var done=false,res;
+  if(cur.c>=3){cur.last=cur.lvl;if(cur.lvl>=LINES.length-1){done=true;res=LINES[cur.lvl]}else{cur.lvl++;cur.c=cur.w=0}}
+  else if(cur.w>=2){done=true;res=cur.last>=0?LINES[cur.last]:null}
+  if(done){R.acu[cur.e]=res;go()}else trial();
+}
+document.querySelectorAll('#s-acu [data-d]').forEach(function(b){b.onclick=function(){acuAnswer(b.getAttribute('data-d'))}});
+document.addEventListener('keydown',function(ev){
+  if($('s-acu').classList.contains('hidden'))return;
+  var m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[ev.key];
+  if(m){ev.preventDefault();acuAnswer(m)}
+});
+
+/* ---------- colour vision (generated dot plates) ---------- */
+var SCHEMES={
+  ctrl:{f:[205,215,55,35,50],b:[38,48,80,55,75]},     /* visible to everyone */
+  rg1:{f:[85,125,50,40,70],b:[8,35,75,45,72]},         /* green figure / orange bg */
+  rg2:{f:[8,35,75,45,72],b:[85,125,50,40,70]},         /* orange figure / green bg */
+  rg3:{f:[60,85,55,45,72],b:[10,30,70,45,72]},
+  rg4:{f:[345,365,55,50,72],b:[75,105,28,48,72]}
+};
+function hsl(r){return 'hsl('+(((r[0]+Math.random()*(r[1]-r[0]))%360+360)%360)+','+(r[2]+Math.random()*10)+'%,'+(r[3]+Math.random()*(r[4]-r[3]))+'%)'}
+var plateCache={};
+function dots(){
+  if(plateCache.d)return plateCache.d;
+  var S=320,C=160,RR=156,pts=[],cell=20,grid={};
+  function key(x,y){return Math.floor(x/cell)+','+Math.floor(y/cell)}
+  for(var n=0;n<9000&&pts.length<1100;n++){
+    var r=3.2+Math.random()*5.5,a=Math.random()*6.2832,d=Math.sqrt(Math.random())*(RR-r),x=C+Math.cos(a)*d,y=C+Math.sin(a)*d,ok=true;
+    var gx=Math.floor(x/cell),gy=Math.floor(y/cell);
+    for(var i=-1;i<=1&&ok;i++)for(var j=-1;j<=1&&ok;j++){var L=grid[(gx+i)+','+(gy+j)];if(L)for(var k=0;k<L.length;k++){var p=L[k],dx=p[0]-x,dy=p[1]-y,mr=p[2]+r+0.8;if(dx*dx+dy*dy<mr*mr){ok=false;break}}}
+    if(ok){var q=[x,y,r];pts.push(q);(grid[key(x,y)]=grid[key(x,y)]||[]).push(q)}
+  }
+  plateCache.d=pts;return pts;
+}
+function drawPlate(digit,scheme){
+  var cv=$('plate'),g=cv.getContext('2d'),S=320;
+  var m=document.createElement('canvas');m.width=m.height=S;var mg=m.getContext('2d');
+  mg.fillStyle='#000';mg.fillRect(0,0,S,S);mg.fillStyle='#fff';mg.font='bold 250px Arial,Helvetica,sans-serif';mg.textAlign='center';mg.textBaseline='middle';mg.fillText(String(digit),S/2,S/2+14);
+  var data=mg.getImageData(0,0,S,S).data;
+  g.clearRect(0,0,S,S);var sc=SCHEMES[scheme];
+  dots().forEach(function(p){
+    var inside=data[((Math.round(p[1])*S)+Math.round(p[0]))*4]>128;
+    g.beginPath();g.arc(p[0],p[1],p[2]*0.93,0,6.2832);g.fillStyle=hsl(inside?sc.f:sc.b);g.fill();
+  });
+}
+function colStart(){
+  plateCache={};
+  var ds=shuffle([2,3,4,5,6,7,8,9]).slice(0,5);
+  var sch=shuffle(['rg1','rg2','rg3','rg4']);
+  cur={plates:[{d:ds[0],s:'ctrl',ctrl:true}].concat(sch.map(function(s,i){return{d:ds[i+1],s:s}})),i:0,ok:0,ctrlOk:false,n:0};
+  var k='';for(var i=0;i<=9;i++)k+='<button class="sec" data-n="'+i+'">'+kd(i)+'</button>';
+  $('c-keys').innerHTML=k;
+  document.querySelectorAll('#c-keys [data-n]').forEach(function(b){b.onclick=function(){colAnswer(+b.getAttribute('data-n'))}});
+  show('s-col');plate();
+}
+function plate(){var p=cur.plates[cur.i];drawPlate(p.d,p.s);$('c-n').textContent=kd(cur.i+1)+'/'+kd(cur.plates.length);$('plate').setAttribute('data-digit',DEBUG?p.d:'')}
+function colAnswer(n){
+  var p=cur.plates[cur.i],ok=(n===p.d);
+  if(p.ctrl)cur.ctrlOk=ok;else if(ok)cur.ok++;
+  cur.i++;
+  if(cur.i>=cur.plates.length){R.col={ok:cur.ok,total:cur.plates.length-1,ctrl:cur.ctrlOk};go()}else plate();
+}
+$('c-none').onclick=function(){colAnswer(-1)};
+
+/* ---------- Amsler ---------- */
+function amsStart(e){
+  cur={e:e};$('m-ear').textContent='ភ្នែក'+EAR[e];$('m-ear').className='ear '+e;
+  var s='',i;for(i=0;i<=20;i++){var p=i*20;s+='<line x1="'+p+'" y1="0" x2="'+p+'" y2="400" stroke="#111" stroke-width="'+(i%5?1:1.6)+'"/><line x1="0" y1="'+p+'" x2="400" y2="'+p+'" stroke="#111" stroke-width="'+(i%5?1:1.6)+'"/>'}
+  s+='<circle cx="200" cy="200" r="6" fill="#111"/>';
+  $('m-svg').innerHTML=s;show('s-ams');
+}
+document.querySelectorAll('#s-ams [data-m]').forEach(function(b){b.onclick=function(){R.ams[cur.e]=b.getAttribute('data-m');go()}});
+
+/* ---------- result ---------- */
+function acuClass(x){
+  if(x===null)return{n:'ខ្សោយ',c:'#9f1239',lv:3};
+  if(x<=9)return{n:'ល្អ',c:'#16a34a',lv:0};
+  if(x<=18)return{n:'ថយចុះស្រាល',c:'#ca8a04',lv:1};
+  if(x<=36)return{n:'ថយចុះមធ្យម',c:'#ea580c',lv:2};
+  return{n:'ថយចុះខ្លាំង',c:'#dc2626',lv:3};
+}
+function result(){
+  var lv=0,adv=[],ah='',oh='';
+  $('r-who').textContent=R.name?'👤 '+R.name:'';
+  if(R.did.a){
+    ['R','L'].forEach(function(e){
+      var x=R.acu[e],c=acuClass(x);lv=Math.max(lv,c.lv);
+      ah+='<div class="rc '+e+'"><div class="t">ភ្នែក'+EAR[e]+' ('+e+')</div><div class="n">'+(x===null?'&gt; 6/60':'6/'+kd(x))+'<small> '+(x===null?'':'('+(6/x).toFixed(1).replace(/\d/g,function(d){return kd(d)}).replace('.','.')+')')+'</small></div><span class="badge" style="background:'+c.c+'">'+c.n+'</span></div>';
+    });
+    var a=R.acu.R,b=R.acu.L,ar=a===null?99:a,br=b===null?99:b;
+    if(Math.max(acuClass(a).lv,acuClass(b).lv)>=1)adv.push(['w','កម្រិតមើលឃើញមិនទាន់ដល់ 6/6 ត្រូវទៅពិនិត្យនៅគ្លីនិកភ្នែក ដើម្បីដឹងថាត្រូវការវ៉ែនតាឬអត់។']);
+    else adv.push(['','កម្រិតមើលឃើញល្អ។ សូមតេស្តម្តងទៀតរៀងរាល់ ១–២ ឆ្នាំម្តង។']);
+    if(Math.abs(ar-br)>=2*0+12&&a!==b)adv.push(['w','ភ្នែកទាំងពីរមើលឃើញខុសគ្នាច្រើន សូមពិនិត្យនៅគ្លីនិកភ្នែក ជាពិសេសសម្រាប់កុមារ។']);
+    if(Math.max(acuClass(a).lv,acuClass(b).lv)>=3)adv.push(['r','មើលឃើញខ្សោយខ្លាំង សូមជួបគ្រូពេទ្យភ្នែកឱ្យបានឆាប់។']);
+  }
+  if(R.did.c){
+    var cl=R.col,t=cl.total,st,col,cc;
+    if(!cl.ctrl){st='មិនច្បាស់';col='#64748b';cc=1;adv.push(['w','ផ្ទាំងសាកល្បងដំបូងមើលមិនឃើញ ប្រហែលអេក្រង់ងងឹត ឬពន្លឺបន្ទប់មិនល្អ។ សូមតេស្តពណ៌ម្តងទៀតក្នុងពន្លឺល្អ ដោយបង្កើនពន្លឺអេក្រង់។']);}
+    else if(cl.ok>=3){st='ធម្មតា';col='#16a34a';cc=0}
+    else if(cl.ok===2){st='សង្ស័យថយចុះបន្តិច';col='#ca8a04';cc=1}
+    else{st='សង្ស័យពិបាកបែងចែកពណ៌ក្រហម-បៃតង';col='#ea580c';cc=2}
+    lv=Math.max(lv,cc===1&&!cl.ctrl?0:cc);
+    if(cl.ctrl&&cl.ok<3)adv.push(['w','ការមើលពណ៌ប្រហែលមិនធម្មតា។ ពណ៌លើអេក្រង់មិនសុទ្ធ ដូច្នេះសូមបញ្ជាក់ដោយផ្ទាំងពិនិត្យពណ៌ពិតនៅគ្លីនិកភ្នែក។']);
+    var mini='';for(var i=0;i<t;i++)mini+='<i class="'+(i<cl.ok?'ok':'no')+'">'+kd(i+1)+(i<cl.ok?' ✓':' ✗')+'</i>';
+    oh+='<div class="rc"><div class="t">🎨 ការមើលពណ៌</div><div class="n">'+kd(cl.ok)+'<small> / '+kd(t)+' ផ្ទាំងត្រូវ</small></div><span class="badge" style="background:'+col+'">'+st+'</span><div class="mini">'+mini+'</div></div>';
+  }
+  if(R.did.m){
+    var w=(R.ams.R==='warn'||R.ams.L==='warn');if(w){lv=Math.max(lv,3);adv.push(['r','បន្ទាត់រលក ខ្វះ ឬព្រិលលើក្រឡា Amsler អាចជាសញ្ញាបញ្ហាចំណុចកណ្តាលនៃរីទីណា។ សូមជួបគ្រូពេទ្យភ្នែកឱ្យបានឆាប់។'])}
+    oh+='<div class="rc"><div class="t">🔲 ក្រឡា Amsler</div><div class="n" style="font-size:20px;line-height:1.6;margin:6px 0">ស្តាំ៖ '+(R.ams.R==='ok'?'✅ ធម្មតា':'⚠️ មិនធម្មតា')+'<br>ឆ្វេង៖ '+(R.ams.L==='ok'?'✅ ធម្មតា':'⚠️ មិនធម្មតា')+'</div><span class="badge" style="background:'+(w?'#dc2626':'#16a34a')+'">'+(w?'ត្រូវពិនិត្យ':'ធម្មតា')+'</span></div>';
+  }
+  adv.push(['','បើមានមើលព្រិល ឈឺភ្នែក ឃើញពន្លឺភ្លឺ ឬមើលឃើញថយចុះភ្លាមៗ សូមទៅពេទ្យភ្លាម កុំរង់ចាំ។']);
+  var V=[['ការមើលឃើញល្អ','ទាំងអស់ស្ថិតក្នុងកម្រិតធម្មតា។','#16a34a','🎉'],['ថយចុះស្រាល','មានចំណុចខ្លះគួរតាមដាន។','#ca8a04','🙂'],['គួរពិនិត្យបន្ថែម','សូមទៅពិនិត្យនៅគ្លីនិកភ្នែក។','#ea580c','🩺'],['គួរជួបគ្រូពេទ្យឆាប់','សូមទៅជួបគ្រូពេទ្យឯកទេសភ្នែកឱ្យបានឆាប់។','#dc2626','🩺']];
+  var v=V[Math.min(lv,3)];
+  saveEye({ts:Date.now(),acu:R.did.a?R.acu:null,col:R.did.c?R.col:null,ams:R.did.m?R.ams:null,did:R.did,lv:Math.min(lv,3)});
+  var nx=nextStu();$('b-next').classList.toggle('hidden',!nx);$('b-next').onclick=function(){fillSelect(nx.id);$('in-name').value='';show('s-intro')};
+  $('r-ver').innerHTML='<div class="verdict" style="background:linear-gradient(135deg,'+v[2]+','+v[2]+'cc)"><div class="ic">'+v[3]+'</div><div><h2>'+v[0]+'</h2><p>'+v[1]+'</p></div></div>';
+  $('r-acu').innerHTML=ah;$('r-acu').classList.toggle('hidden',!ah);
+  $('r-oth').innerHTML=oh;$('r-oth').classList.toggle('hidden',!oh);
+  $('r-adv').innerHTML=adv.map(function(a){return'<li class="'+a[0]+'">'+a[1]+'</li>'}).join('');
+  var d=new Date();$('r-date').textContent='តេស្តនៅថ្ងៃទី '+kd(d.getDate())+'/'+kd(d.getMonth()+1)+'/'+kd(d.getFullYear());
+  show('s-res');
+}
+if(DEBUG)window.__eye={R:function(){return R}};
+})();
+</script>
+</body>
+</html>
