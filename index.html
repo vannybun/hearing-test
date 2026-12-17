@@ -18,7 +18,7 @@ body{margin:0;background:radial-gradient(1200px 500px at 50% -100px,#dbe7ff 0,va
 .wrap{max-width:860px;margin:0 auto;padding:18px max(14px,env(safe-area-inset-right)) 50px max(14px,env(safe-area-inset-left))}
 .brand{display:flex;align-items:center;gap:12px;margin:6px 4px 16px}
 .logo{width:72px;height:54px;flex:none;white-space:nowrap;border-radius:16px;background:linear-gradient(135deg,#2563eb,#0f766e);display:grid;place-items:center;font-size:24px;box-shadow:0 6px 16px rgba(37,99,235,.35);letter-spacing:-2px}
-.brand h1{margin:0;font-size:26px;line-height:1.3}.brand p{margin:0;color:var(--mut);font-size:14px;line-height:1.3}
+.brand{flex-wrap:wrap}.brand h1{margin:0;font-size:26px;line-height:1.3}.brand p{margin:0;color:var(--mut);font-size:14px;line-height:1.3}
 .card{background:var(--card);border-radius:22px;padding:26px;box-shadow:0 10px 30px rgba(20,33,61,.08);margin-bottom:16px;animation:in .3s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h2{margin:0 0 6px;font-size:24px;line-height:1.4}.sub{color:var(--mut);margin:0 0 14px}
@@ -54,7 +54,7 @@ input:focus{outline:0;border-color:var(--pri)}
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><div class="logo">👁️👂</div><div><h1>តេស្តភ្នែក ត្រចៀក</h1><p>ត្រួតពិនិត្យការមើលឃើញ និងការស្តាប់ សម្រាប់ថ្នាក់រៀន</p></div></div>
+  <div class="brand"><div class="logo">👁️👂</div><div><h1>តេស្តភ្នែក ត្រចៀក</h1><p>ត្រួតពិនិត្យការមើលឃើញ និងការស្តាប់ សម្រាប់ថ្នាក់រៀន</p></div><button id="inst-go" type="button" style="margin-left:auto;padding:8px 16px;min-height:42px;font-size:16px;white-space:nowrap">📲 ដំឡើង Shortcut</button></div>
 
   <!-- គណនីគ្រូ -->
   <section id="s-login" class="card hidden">
@@ -175,23 +175,19 @@ var t0=sid&&T.teachers.filter(function(x){return x.id===sid})[0];
 if(t0)enter(t0);else{renderLogin();show('s-login')}
 })();
 </script>
-<div id="inst" class="hidden" style="position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(20,33,61,.25);display:flex;align-items:center;gap:10px;z-index:50">
-  <div style="flex:1;font-size:15px;line-height:1.5"><b>ដំឡើង Shortcut</b><br><span id="inst-t" style="color:#64748b;font-size:13px">ដំឡើងលើអេក្រង់ ដើម្បីបើកបានលឿន និងប្រើដោយគ្មាន internet</span></div>
-  <button id="inst-go" style="padding:8px 16px;min-height:40px">ដំឡើង</button>
-  <button id="inst-x" class="sec" style="padding:8px 12px;min-height:40px">✕</button>
-</div>
 <script>
 (function(){
-  var bar=document.getElementById('inst'),go=document.getElementById('inst-go'),t=document.getElementById('inst-t'),dp=null;
+  var b=document.getElementById('inst-go'),dp=null;
   var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  var dismissed=false;try{dismissed=sessionStorage.getItem('instX')==='1'}catch(e){}
-  function show(){if(!standalone&&!dismissed){bar.classList.remove('hidden');bar.style.display='flex'}}
-  document.getElementById('inst-x').onclick=function(){bar.style.display='none';try{sessionStorage.setItem('instX','1')}catch(e){}};
-  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show()});
-  addEventListener('appinstalled',function(){bar.style.display='none'});
-  go.onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;bar.style.display='none'})}else bar.style.display='none'};
+  if(standalone){b.style.display='none';return}
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if(ios&&!standalone){t.textContent='ចុចប៊ូតុង Share (⬆︎) ក្នុង Safari រួចជ្រើស «Add to Home Screen»';go.style.display='none';show()}
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+  addEventListener('appinstalled',function(){b.style.display='none'});
+  b.onclick=function(){
+    if(dp){dp.prompt();dp.userChoice.then(function(){dp=null});return}
+    alert(ios?'ចុចប៊ូតុង Share (⬆︎) ក្នុង Safari រួចជ្រើស «Add to Home Screen»'
+      :'ចុចម៉ឺនុយ ⋮ របស់ browser (Chrome/Edge) រួចជ្រើស «Install app» ឬ «Add to Home screen»។\nប្រសិនបើមិនឃើញ សូមបើកគេហទំព័រនេះក្នុង Chrome ឬ Edge។');
+  };
 })();
 </script>
 </body>
