@@ -181,6 +181,8 @@ button{touch-action:manipulation}
 @media print{body{background:#fff}.brand,.steps,.noprint{display:none}.card,.ec,.verdict{box-shadow:none;animation:none}.verdict{color:#000;border:2px solid #000}.verdict h2{color:#000}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <script>if('serviceWorker'in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<script data-goatcounter="https://vannybun.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
+<script>function countNewTeacher(){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'teacher-account-created',title:'Teacher account created',event:true})}catch(e){}}</script>
 </head>
 <body>
 <div class="wrap">
@@ -210,7 +212,7 @@ button{touch-action:manipulation}
       <div class="err" id="nw-err"></div>
       <button class="cta" id="nw-ok">បង្កើតគណនី និងចូល →</button>
     </div>
-    <div class="note">ទិន្នន័យរក្សាទុកក្នុង browser នៃកុំព្យូទ័រនេះប៉ុណ្ណោះ (មិនបញ្ជូនទៅ internet)។ លេខកូដគ្រាន់តែជាសោសាមញ្ញ ការពារមិនឱ្យគ្រូផ្សេងចូលមើលដោយអចេតនា មិនមែនជាសុវត្ថិភាពខ្ពស់ទេ។ ភ្លេចលេខកូដ មិនអាចយកទិន្នន័យមកវិញបានទេ ដូច្នេះសូមទាញយក Excel ទុកបម្រុង។</div>
+    <div class="note">ទិន្នន័យរក្សាទុកក្នុង browser នៃកុំព្យូទ័រនេះប៉ុណ្ណោះ (មិនបញ្ជូនឈ្មោះ លេខកូដ ឬទិន្នន័យសិស្សទៅ internet · មានតែសញ្ញារាប់ចំនួនគណនីដែលបង្កើតប៉ុណ្ណោះ)។ លេខកូដគ្រាន់តែជាសោសាមញ្ញ ការពារមិនឱ្យគ្រូផ្សេងចូលមើលដោយអចេតនា មិនមែនជាសុវត្ថិភាពខ្ពស់ទេ។ ភ្លេចលេខកូដ មិនអាចយកទិន្នន័យមកវិញបានទេ ដូច្នេះសូមទាញយក Excel ទុកបម្រុង។</div>
   </section>
 
   <!-- ១ -->
@@ -750,7 +752,7 @@ function createTeacher(){
   }
   var t={id:uid(),name:name,salt:uid(),pin:p1?null:null};
   t.pin=p1?hashPin(p1,t.salt):null;
-  T.teachers.push(t);saveT();
+  T.teachers.push(t);saveT();countNewTeacher();
   enter(t);
 }
 $('nw-ok').onclick=createTeacher;
