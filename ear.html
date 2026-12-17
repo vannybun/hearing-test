@@ -182,7 +182,8 @@ button{touch-action:manipulation}
 </style>
 <script>if('serviceWorker'in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script data-goatcounter="https://vannybun.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
-<script>function countNewTeacher(){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'teacher-account-created',title:'Teacher account created',event:true})}catch(e){}}</script>
+<script>function countNewStudents(n){for(var i=0;i<Math.min(n,200);i++)try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'student-added',title:'Student added',event:true})}catch(e){}}
+function countNewTeacher(){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'teacher-account-created',title:'Teacher account created',event:true})}catch(e){}}</script>
 </head>
 <body>
 <div class="wrap">
@@ -463,7 +464,7 @@ function addNames(){
     if(ex){dup++;return}
     DB.students.push({id:uid(),name:l,tests:[]});added++;
   });
-  saveDB();$('r-input').value='';renderRoster();refreshSelect();
+  saveDB();if(added)countNewStudents(added);$('r-input').value='';renderRoster();refreshSelect();
   if(dup)uiAlert('បានបន្ថែម '+added+' ឈ្មោះ · រំលង '+dup+' ឈ្មោះដែលមានរួចហើយ');
 }
 function csvCell(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
