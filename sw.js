@@ -1,6 +1,6 @@
 // Service worker: works offline after first visit; updates in background.
-const CACHE = 'eye-ear-test-v5';
-const FILES = ['./', './index.html', './ear.html', './eye.html', './manifest.json', './support-khqr.jpg',
+const CACHE = 'eye-ear-test-v6';
+const FILES = ['./', './index.html', './ear.html', './eye.html', './manifest.json', './support-khqr.jpg', './fonts/kantumruy-pro-khmer-400-normal.woff2', './fonts/kantumruy-pro-latin-400-normal.woff2', './fonts/kantumruy-pro-khmer-600-normal.woff2', './fonts/kantumruy-pro-latin-600-normal.woff2', './fonts/kantumruy-pro-khmer-700-normal.woff2', './fonts/kantumruy-pro-latin-700-normal.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
