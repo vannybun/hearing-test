@@ -1,5 +1,5 @@
 // Service worker: works offline after first visit; updates in background.
-const CACHE = 'eye-ear-test-v2';
+const CACHE = 'eye-ear-test-v3';
 const FILES = ['./', './index.html', './ear.html', './eye.html', './manifest.json', './support-khqr.jpg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
