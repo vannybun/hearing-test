@@ -7,6 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="តេស្តភ្នែក ត្រចៀក">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>តេស្តភ្នែក ត្រចៀក</title>
 <style>
 :root{--bg:#eef3fb;--card:#fff;--ink:#14213d;--mut:#64748b;--line:#e2e8f0;--pri:#2563eb;--pri2:#1d4ed8}
@@ -47,6 +50,7 @@ input:focus{outline:0;border-color:var(--pri)}
 @media(max-width:560px){body{font-size:17px}.card{padding:18px;border-radius:18px}.brand h1{font-size:21px}.menu{grid-template-columns:1fr}.mc{min-height:0;padding:20px}.mc .ic{font-size:46px}.row>*{min-width:46%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>if('serviceWorker'in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 </head>
 <body>
 <div class="wrap">
@@ -169,6 +173,25 @@ loadT();
 var sid=null;try{sid=sessionStorage.getItem('hearing_session')}catch(e){}
 var t0=sid&&T.teachers.filter(function(x){return x.id===sid})[0];
 if(t0)enter(t0);else{renderLogin();show('s-login')}
+})();
+</script>
+<div id="inst" class="hidden" style="position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(20,33,61,.25);display:flex;align-items:center;gap:10px;z-index:50">
+  <div style="flex:1;font-size:15px;line-height:1.5"><b>ដំឡើង Shortcut</b><br><span id="inst-t" style="color:#64748b;font-size:13px">ដំឡើងលើអេក្រង់ ដើម្បីបើកបានលឿន និងប្រើដោយគ្មាន internet</span></div>
+  <button id="inst-go" style="padding:8px 16px;min-height:40px">ដំឡើង</button>
+  <button id="inst-x" class="sec" style="padding:8px 12px;min-height:40px">✕</button>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('inst'),go=document.getElementById('inst-go'),t=document.getElementById('inst-t'),dp=null;
+  var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  var dismissed=false;try{dismissed=sessionStorage.getItem('instX')==='1'}catch(e){}
+  function show(){if(!standalone&&!dismissed){bar.classList.remove('hidden');bar.style.display='flex'}}
+  document.getElementById('inst-x').onclick=function(){bar.style.display='none';try{sessionStorage.setItem('instX','1')}catch(e){}};
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show()});
+  addEventListener('appinstalled',function(){bar.style.display='none'});
+  go.onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;bar.style.display='none'})}else bar.style.display='none'};
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios&&!standalone){t.textContent='ចុចប៊ូតុង Share (⬆︎) ក្នុង Safari រួចជ្រើស «Add to Home Screen»';go.style.display='none';show()}
 })();
 </script>
 </body>

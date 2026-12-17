@@ -1,0 +1,22 @@
+{
+  "name": "តេស្តភ្នែក ត្រចៀក",
+  "short_name": "តេស្តភ្នែក ត្រចៀក",
+  "description": "ការពិនិត្យបឋមភ្នែក និងត្រចៀកសម្រាប់សិស្សក្នុងថ្នាក់",
+  "lang": "km",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef3fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "តេស្តត្រចៀក", "url": "./ear.html", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "តេស្តភ្នែក", "url": "./eye.html", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

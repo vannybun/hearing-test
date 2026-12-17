@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>តេស្តភ្នែក · តេស្តភ្នែក ត្រចៀក</title>
 <style>
 :root{--bg:#ecf6f5;--card:#fff;--ink:#12303a;--mut:#5f7a80;--line:#dbe8e7;--pri:#0f766e;--pri2:#0b5d57;--ok:#16a34a;--w1:#ca8a04;--w2:#ea580c;--w3:#dc2626}
@@ -75,6 +80,7 @@ select{font:inherit;width:100%;border:2px solid var(--line);border-radius:14px;p
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}.brand .demo,.noprint,.prog,.pinfo{display:none}.card,.rc,.verdict{box-shadow:none;animation:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
+<script>if('serviceWorker'in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 </head>
 <body>
 <div class="wrap">

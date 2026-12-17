@@ -7,6 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="តេស្តត្រចៀក">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>តេស្តត្រចៀក · តេស្តភ្នែក ត្រចៀក</title>
 <meta name="claude:search" content="Khmer-language hearing screening web app. Teachers create their own account, add a class list of students, play pure-tone beeps through headphones and tap when heard, then see an audiogram chart, colour-coded results and advice. Bright, rounded, responsive layout for phones, tablets and computers. Similar to an online audiometry or hearing test tool.">
 <style>
@@ -177,6 +180,7 @@ button{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}.brand,.steps,.noprint{display:none}.card,.ec,.verdict{box-shadow:none;animation:none}.verdict{color:#000;border:2px solid #000}.verdict h2{color:#000}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
+<script>if('serviceWorker'in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 </head>
 <body>
 <div class="wrap">
